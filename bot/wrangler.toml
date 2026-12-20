@@ -1,0 +1,12 @@
+name = "co-stargaze-bot"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+WEBAPP_URL = "https://hashem-sanaei.github.io/co-stargaze/"
+
+# Optional: uncomment after creating a KV namespace (`npx wrangler kv namespace create SUBSCRIBERS`)
+# so the worker saves chat IDs for future announcements.
+# [[kv_namespaces]]
+# binding = "SUBSCRIBERS"
+# id = "<your-kv-namespace-id>"

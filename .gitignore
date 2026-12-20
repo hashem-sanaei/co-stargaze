@@ -3,3 +3,5 @@ dist/
 *.log
 *.zip
 .DS_Store
+.dev.vars
+.wrangler/
