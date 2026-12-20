@@ -1,0 +1,647 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #f4f7ff;
+  color-scheme: dark;
+  --pad: max(16px, env(safe-area-inset-bottom));
+  --top: max(18px, env(safe-area-inset-top));
+  --border: 1px solid #ccdcff36;
+}
+main,
+canvas,
+video,
+.shade,
+.scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+main {
+  user-select: none;
+  isolation: isolate;
+  background: #050a18;
+}
+video {
+  object-fit: cover;
+}
+canvas {
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.overlay,
+.shade {
+  pointer-events: none;
+}
+.shade {
+  background:
+    linear-gradient(#030612a6, transparent 20%, transparent 73%, #020511ac),
+    radial-gradient(ellipse at center, transparent 45%, #01031655);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  min-width: 0;
+}
+button,
+.row,
+header,
+nav,
+.brand,
+.live,
+.field,
+form {
+  display: flex;
+  align-items: center;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+  padding: 0;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover {
+  background: #b1cdff1c;
+  color: white;
+}
+button:active {
+  transform: scale(0.95);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button svg,
+.svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+  stroke-width: 1.7;
+}
+.svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.glass {
+  background: linear-gradient(115deg, #1d284275, #10172996), #080f208c;
+  border: var(--border);
+  box-shadow:
+    0 8px 32px #01051547,
+    inset 0 1px #ffffff08;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+header {
+  position: absolute;
+  top: var(--top);
+  left: 16px;
+  right: 16px;
+  gap: 10px;
+  pointer-events: none;
+}
+header button {
+  pointer-events: auto;
+}
+.brand {
+  font-size: 20px;
+  gap: 8px;
+  font-weight: 620;
+  letter-spacing: -0.8px;
+}
+.brand svg {
+  width: 34px;
+}
+.live {
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #ffffff21;
+  border-radius: 26px;
+  padding: 5px 11px;
+  color: #e7f4ff;
+  background: #0a152080;
+  display: none;
+}
+.live i {
+  width: 7px;
+  height: 7px;
+  background: #54efbc;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #36ffb2a6;
+}
+.spacer {
+  flex: 1;
+}
+.circle,
+.zoom {
+  width: 42px;
+  border-radius: 30px;
+}
+.circle,
+.zoom button {
+  height: 42px;
+}
+.primary {
+  background: #adbeff;
+  color: #101833;
+  font-weight: 600;
+}
+.primary:hover {
+  background: #ced8ff;
+  color: #0a1231;
+}
+.invite {
+  height: 42px;
+  border-radius: 30px;
+  padding: 0 15px;
+  gap: 0;
+  font-size: 14px;
+}
+.invite .svg {
+  margin-right: 9px;
+  width: 19px;
+}
+.invite span:last-child {
+  white-space: pre;
+  display: none;
+}
+aside {
+  position: absolute;
+  right: 14px;
+  top: 57%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 10px;
+}
+.zoom {
+  overflow: hidden;
+}
+.zoom button {
+  width: 100%;
+}
+.zoom button + button {
+  border-top: var(--border);
+}
+.location {
+  position: absolute;
+  left: 15px;
+  top: calc(var(--top) + 47px);
+  color: #d9e2ff;
+  font-size: 12px;
+  text-align: left;
+  padding: 5px;
+  border-radius: 12px;
+  text-shadow: 0 1px 5px black;
+}
+.location svg {
+  width: 15px;
+}
+small {
+  font-size: 12px;
+  color: #a8b8d7;
+}
+.location small {
+  margin-left: 10px;
+}
+.dock {
+  position: absolute;
+  bottom: var(--pad);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(96%, 522px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  pointer-events: none;
+}
+.dock > *:not(.compass) {
+  pointer-events: auto;
+}
+nav {
+  padding: 6px;
+  border-radius: 24px;
+  width: 100%;
+  justify-content: space-evenly;
+}
+nav button {
+  flex: 1;
+  flex-direction: column;
+  height: 60px;
+  font-size: clamp(9px, 2.68vw, 12px);
+  gap: 6px;
+  border-radius: 17px;
+  color: #e4ebff;
+  white-space: nowrap;
+}
+nav .svg {
+  height: 23px;
+  width: 23px;
+}
+nav .active {
+  background: #90adff30;
+  color: #b5cbff;
+}
+.compass {
+  width: 260px;
+  height: 36px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 24%,
+    #000 76%,
+    transparent
+  );
+  position: relative;
+  text-shadow: 0 1px 4px black;
+}
+.compass i {
+  position: absolute;
+  top: 9px;
+  background: #d5e4ff85;
+  height: 5px;
+  width: 1px;
+}
+.compass i:has(b) {
+  height: 10px;
+  background: #e7efff;
+}
+.compass b {
+  position: absolute;
+  top: 13px;
+  font: 600 11px system-ui;
+  transform: translateX(-50%);
+}
+.needle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top: 6px solid #aaceff;
+}
+section {
+  width: min(100%, 380px);
+  padding: 22px;
+  border-radius: 24px;
+  position: relative;
+  animation: slide 0.22s ease-out;
+}
+section.glass {
+  background: #0c152bea;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+section button {
+  height: 44px;
+  min-width: 44px;
+  border-radius: 14px;
+  background: #ffffff10;
+}
+section .primary {
+  background: #adbeff;
+  flex: 1;
+  font-size: 14px;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+}
+.row,
+form {
+  gap: 8px;
+}
+.draw {
+  padding: 12px;
+}
+.draw .row:last-child {
+  justify-content: space-between;
+  padding-left: 10px;
+}
+.draw .row:last-child button {
+  background: none;
+  font-size: 12px;
+  height: 30px;
+}
+h2 {
+  font-size: 23px;
+  margin: 3px 0;
+  letter-spacing: -0.6px;
+}
+p {
+  color: #bfcee8;
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 10px 0 18px;
+}
+.scrim {
+  display: grid;
+  place-items: center;
+  background: #01051380;
+  backdrop-filter: blur(6px);
+  padding: 14px;
+  z-index: 3;
+}
+.modal {
+  padding: 26px;
+  max-height: 92dvh;
+  overflow: auto;
+}
+.modal > button:not(.close) {
+  width: 100%;
+  margin-top: 12px;
+  padding: 0 14px;
+}
+.modal h2 {
+  margin-bottom: 20px;
+}
+input,
+.field {
+  background: #0003;
+  border: var(--border);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 12px;
+  width: 100%;
+}
+.field input {
+  border: 0;
+  background: none;
+  outline: 0;
+}
+.results {
+  height: min(380px, 50dvh);
+  overflow: auto;
+  margin-top: 12px;
+}
+.results button {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 10px;
+  background: transparent;
+}
+.results button:hover {
+  background: #acbfff20;
+}
+.code {
+  font-size: 40px;
+  letter-spacing: 10px;
+  text-align: center;
+  margin: 16px;
+}
+.separator {
+  text-align: center;
+  font-size: 13px;
+  color: #abbada;
+  margin: 20px 0;
+}
+form button {
+  flex: 1;
+}
+form input {
+  width: 45%;
+  text-align: center;
+  letter-spacing: 6px;
+}
+.warning {
+  color: #ffb091;
+}
+.loading,
+.toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+}
+.toast {
+  top: 19%;
+  z-index: 4;
+  padding: 10px 19px;
+  border-radius: 30px;
+  width: max-content;
+  max-width: 90%;
+  font-size: 14px;
+}
+.toast.actionable {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 92%;
+  padding: 8px 10px 8px 16px;
+}
+.toast-action {
+  background: #adbeff;
+  color: #101833;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.toast-action:hover {
+  background: #ced8ff;
+  color: #0a1231;
+}
+.red {
+  filter: url(#night);
+}
+.marker {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  color: #5afaff;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.marker .svg {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  left: -36px;
+  top: -36px;
+}
+.partner {
+  color: #ffc261;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.marker .pointer_arrow,
+.off .reticle {
+  display: none;
+}
+.off .pointer_arrow {
+  display: block;
+  width: 32px;
+  height: 32px;
+  left: -16px;
+  top: -16px;
+  transform: rotate(var(--angle));
+}
+#outer-ring,
+#inner-ring {
+  transform-origin: center;
+  animation: spin 18s linear infinite;
+}
+#inner-ring {
+  animation: pulse 2s ease-in-out infinite alternate;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  to {
+    transform: scale(0.88);
+  }
+}
+@media (min-width: 540px) {
+  .invite span:last-child,
+  .live {
+    display: flex;
+  }
+  .invite span:last-child {
+    margin-left: 0;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 40px;
+  }
+  .dock {
+    width: min(91%, 516px);
+  }
+}
+@media (min-width: 760px) {
+  :root {
+    --top: 28px;
+    --pad: 30px;
+  }
+  header {
+    left: 34px;
+    right: 34px;
+    gap: 14px;
+  }
+  .brand {
+    font-size: 25px;
+    gap: 11px;
+  }
+  .live {
+    margin-left: 4px;
+  }
+  .circle,
+  .zoom {
+    width: 46px;
+  }
+  .circle,
+  .zoom button,
+  .invite {
+    height: 46px;
+  }
+  .invite {
+    font-size: 15px;
+    padding: 0 21px;
+  }
+  aside {
+    right: 32px;
+    gap: 14px;
+    top: 50%;
+  }
+  nav {
+    padding: 8px 10px;
+    border-radius: 27px;
+  }
+  nav button {
+    height: 66px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  nav .svg {
+    height: 25px;
+    width: 25px;
+  }
+  .dock {
+    gap: 21px;
+  }
+  .compass {
+    width: 324px;
+  }
+  .location {
+    top: auto;
+    bottom: 42px;
+    left: 30px;
+    font-size: 14px;
+    gap: 11px;
+  }
+  .location svg {
+    width: 19px;
+  }
+  .location small {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
+@media (max-height: 550px) {
+  .compass,
+  .location {
+    display: none;
+  }
+  aside {
+    right: 8px;
+    top: 50%;
+  }
+  .circle,
+  .zoom button {
+    height: 36px;
+  }
+  .circle,
+  .zoom {
+    width: 36px;
+  }
+  .dock {
+    bottom: 6px;
+  }
+  nav button {
+    height: 45px;
+    font-size: 10px;
+    gap: 3px;
+  }
+  nav .svg {
+    width: 19px;
+    height: 19px;
+  }
+  header {
+    top: 8px;
+  }
+}
